@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnName website</title>
+<meta name="claude:search" content="Bilingual English and Bahasa Melayu marketing website for UnName, cloud company secretary software for Malaysian firms. Visitors browse features, RM pricing with a company-count calculator, services, client portal, security and about pages, and book a demo. Deep navy hero with a subtle songket pattern, hibiscus red buttons and a product dashboard mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1130);--tint:light-dark(#f3f5fb,#0f1840);--card:light-dark(#ffffff,#141e4a);
+--ink:light-dark(#0d1533,#eef1fa);--soft:light-dark(#4b5578,#aab3d3);--line:light-dark(#e2e6f1,#243064);
+--navy:#0c1a4b;--navy2:#132668;--red:#d0213a;--red2:#b01830;--rose:light-dark(#fdecef,#3a1630);--ok:#0f8a6a;
+--f:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.62 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:var(--red)}
+h1,h2,h3{line-height:1.06;margin:0 0 .45em;letter-spacing:-.025em}
+h1{font-size:clamp(36px,5.2vw,58px);font-weight:800}
+h2{font-size:clamp(28px,3.8vw,44px);font-weight:800}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+p{margin:0 0 1em}
+.wrap{max-width:1220px;margin:0 auto}
+.band{padding:clamp(60px,8vw,108px) max(5vw,16px)}
+.tint{background:var(--tint)}
+.dark{background:var(--navy);color:#fff}
+.dark p,.dark li{color:#c9d1ee}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:60ch}
+.dark .lead{color:#c9d1ee}
+.songket{background-color:var(--navy);background-image:radial-gradient(ellipse at 85% 10%,#d0213a33,transparent 55%),radial-gradient(ellipse at 0% 100%,#2a4bd033,transparent 50%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07'%3E%3Cpath d='M28 2L54 28 28 54 2 28z'/%3E%3Cpath d='M28 14L42 28 28 42 14 28z'/%3E%3C/g%3E%3Cpath d='M28 23l5 5-5 5-5-5z' fill='%23ffffff' fill-opacity='.08'/%3E%3C/svg%3E")}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;font:700 16px var(--f);text-decoration:none;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer;transition:background .15s,transform .15s;box-shadow:0 6px 16px -6px #d0213a88}
+.btn:hover{background:var(--red2);border-color:var(--red2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--ink)}
+.dark .btn.ghost,.songket .btn.ghost{color:#fff;border-color:#ffffff55}
+.dark .btn.ghost:hover,.songket .btn.ghost:hover{border-color:#fff;background:#ffffff12}
+:focus-visible{outline:3px solid #ff6b81;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 1px 2px #0c1a4b0a,0 8px 24px -12px #0c1a4b1f}
+.card p{color:var(--soft);margin:0}
+.ico{width:48px;height:48px;border-radius:12px;background:var(--rose);display:grid;place-items:center;margin-bottom:18px}
+.ico svg{width:24px;height:24px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.note{font-size:14px;color:var(--soft)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 11px;border-radius:99px;background:var(--rose);color:var(--red)}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:16px;height:72px;padding:0 max(5vw,16px);max-width:1320px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--ink);text-decoration:none;letter-spacing:-.03em}
+.logo b{width:34px;height:34px;border-radius:10px;background:var(--navy);display:grid;place-items:center;position:relative;overflow:hidden}
+.logo b::before{content:"";width:14px;height:14px;background:var(--red);transform:rotate(45deg);border-radius:2px}
+.logo b::after{content:"";position:absolute;width:5px;height:5px;background:#fff;transform:rotate(45deg)}
+nav.main{display:flex;gap:2px;margin:0 auto}
+nav.main a{color:var(--soft);text-decoration:none;font-weight:600;font-size:15px;padding:10px 13px;border-radius:9px}
+nav.main a:hover{color:var(--ink);background:var(--tint)}
+nav.main a[aria-current]{color:var(--red)}
+.hd .signin{color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;padding:10px}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.lang button{border:0;background:none;color:var(--soft);font:700 13px var(--f);padding:0 10px;min-height:36px;min-width:40px;border-radius:7px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--navy);color:#fff}
+:root[data-theme=dark] .lang button[aria-pressed=true]{background:var(--red)}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:46px;height:46px;color:var(--ink);cursor:pointer}
+.menu svg{width:22px;stroke:currentColor;stroke-width:2}
+@media(max-width:1000px){
+ nav.main,.hd .signin,.hd .btn{display:none}
+ .lang{margin-left:auto}
+ .menu{display:grid;place-items:center}
+ header.open nav.main{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--bg);padding:12px max(5vw,16px) 20px;border-bottom:1px solid var(--line)}
+ header.open nav.main a{padding:14px 8px;font-size:17px}
+ .mbar{display:flex!important}
+ body{padding-bottom:78px}
+}
+.mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);gap:10px}
+.mbar .btn{flex:1;padding:0 12px}
+.mbar .btn.ghost{color:var(--ink);border-color:var(--line)}
+
+/* hero */
+.hero{color:#fff;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(64px,8vw,112px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(36px,5vw,72px);align-items:center}
+@media(max-width:920px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{color:#fff}
+.hero .lead{color:#c9d1ee}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#fff;background:#ffffff14;border:1px solid #ffffff26;padding:6px 14px 6px 8px;border-radius:99px;margin-bottom:22px}
+.pill i{font-style:normal;background:var(--red);border-radius:99px;padding:2px 9px;font-size:12px}
+.reassure{margin-top:22px;font-size:15px;color:#c9d1ee;display:flex;flex-wrap:wrap;gap:6px 20px}
+.reassure span::before{content:"✓ ";color:#ff7b8f;font-weight:800}
+
+/* product mock */
+.shot{position:relative}
+.browser{position:relative;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 40px 80px -30px #00000088,0 10px 30px #0000002e;overflow:hidden}
+.hero .browser{background:#fff;color:#0d1533;--line:#e2e6f1;--tint:#f3f5fb;--soft:#4b5578;--card:#fff}
+.bbar{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--tint)}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#d0d5e3}
+.bbar span{margin-left:12px;font-size:12px;color:var(--soft);background:var(--card);border-radius:6px;padding:3px 12px;flex:1;max-width:280px}
+.app{display:grid;grid-template-columns:150px minmax(0,1fr);min-height:350px;font-size:13px}
+.side{background:var(--navy);color:#c9d1ee;padding:16px 12px;display:flex;flex-direction:column;gap:3px}
+.side b{color:#fff;font-size:14px;margin-bottom:10px}
+.side span{padding:7px 10px;border-radius:7px}
+.side span.on{background:#ffffff1f;color:#fff}
+.amain{padding:16px 18px}
+.amain h4{margin:0 0 12px;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px}
+.kpi small{display:block;color:var(--soft);font-size:12px;line-height:1.3}
+.kpi strong{font-size:22px;letter-spacing:-.02em}
+.kpi.r strong{color:var(--red)}
+.dl{display:grid;gap:6px}
+.dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--tint)}
+.dl div span small{display:block;color:var(--soft);font-size:11.5px}
+.dl em{font-style:normal;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.dl .r{background:#fde4e8;color:#a3132a}.dl .a{background:#fff0d6;color:#8a5200}.dl .g{background:#daf3ea;color:#0b6b52}
+.float{position:absolute;right:-14px;bottom:-44px;background:#fff;color:#0d1533;border-radius:14px;padding:12px 16px;box-shadow:0 18px 40px -12px #00000066;display:flex;gap:12px;align-items:center;font-size:13px;max-width:260px}
+.float b{display:block;font-size:14px}
+.float i{width:36px;height:36px;border-radius:50%;background:#daf3ea;display:grid;place-items:center;flex:none;font-style:normal;color:#0b6b52;font-weight:800}
+@media(max-width:560px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.float{right:8px;bottom:-30px}}
+
+/* trust */
+.trust{border-bottom:1px solid var(--line);padding:24px max(5vw,16px)}
+.trust .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:center;align-items:center;color:var(--soft);font-weight:600;font-size:15px}
+.trust svg{width:20px;height:20px;stroke:var(--red);fill:none;stroke-width:2;vertical-align:-4px;margin-right:7px}
+
+/* problem */
+.pain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:40px}
+.pain div{border-top:3px solid var(--red);padding-top:20px}
+.pain strong{display:block;font-size:21px;margin-bottom:6px;letter-spacing:-.01em}
+.pain p{color:var(--soft)}
+
+/* tour */
+.tour{display:grid;gap:clamp(56px,7vw,96px);margin-top:56px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);align-items:center}
+.feat:nth-child(even) .fx{order:-1}
+@media(max-width:820px){.feat{grid-template-columns:minmax(0,1fr)}.feat .fx{order:-1}}
+.fx{background:var(--tint);border-radius:20px;padding:clamp(18px,3vw,36px);border:1px solid var(--line)}
+.fx .browser{box-shadow:0 18px 36px -18px #0c1a4b40}
+.feat ul,.ticks{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.feat li,.ticks li{padding-left:28px;position:relative;color:var(--soft)}
+.feat li::before,.ticks li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:10px;background:var(--red);transform:rotate(45deg);border-radius:2px}
+.dark .ticks li{color:#c9d1ee}
+.mini{padding:16px;font-size:13px;display:grid;gap:8px}
+.mini .l{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.mini .l b{font-weight:600}
+.mini .l span{color:var(--soft);text-align:right}
+.mini .l span.x{color:var(--red);font-weight:600}
+.mini .l span.y{color:var(--ok);font-weight:600}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin-top:44px;counter-reset:s}
+.steps div{position:relative;padding-top:68px}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:14px;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;font-size:19px;transform:rotate(45deg)}
+.steps div::after{content:"";position:absolute;top:0;left:0;width:48px;height:48px}
+.steps h3{color:inherit}
+.dark .steps div:not(:last-child) .ln{position:absolute;top:23px;left:66px;right:-14px;height:2px;background:#ffffff26}
+.stepn{position:absolute;top:0;left:0;width:48px;height:48px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px;z-index:1}
+.steps div::before{content:""}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:40px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column}
+.plan.rec{border:2px solid var(--red);box-shadow:0 24px 48px -24px #d0213a55}
+.plan .tag{position:absolute;top:-14px;left:26px;background:var(--red);color:#fff}
+.price{font-size:46px;font-weight:800;letter-spacing:-.035em;margin:10px 0 0;line-height:1.1}
+.card .price{color:var(--ink)}
+.price small{display:block;font-size:15px;font-weight:600;color:var(--soft);letter-spacing:0;margin-top:4px}
+.plan ul{margin:22px 0 26px;flex:1;align-content:start}
+.plan .btn{width:100%}
+.calc{margin-top:36px;padding:30px}
+.calc label{font-weight:700;display:block;margin-bottom:10px;font-size:18px}
+input[type=range]{width:100%;accent-color:var(--red);height:44px}
+.calcout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:12px}
+.calcout div{background:var(--tint);border-radius:12px;padding:18px}
+.calcout strong{font-size:32px;display:block;letter-spacing:-.03em}
+
+/* table */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:700;color:var(--soft)}
+td.c,th.c{text-align:center}
+tr.grp td{background:var(--tint);font-weight:700}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+
+.qph{border:2px dashed var(--line);border-radius:18px;padding:30px;color:var(--soft)}
+.qph b{display:block;color:var(--ink);margin-bottom:6px}
+
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;font-weight:400;color:var(--red);flex:none}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);max-width:70ch}
+
+.closer{text-align:center}
+.closer .row{justify-content:center;margin-top:28px}
+.closer .lead{margin-inline:auto}
+
+footer{background:#081236;color:#c9d1ee;padding:72px max(5vw,16px) 32px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.5fr repeat(4,minmax(0,1fr));gap:32px}
+@media(max-width:900px){footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}footer .cols>div:first-child{grid-column:1/-1}}
+footer h4{color:#fff;font-size:15px;margin:0 0 14px}
+footer a{color:#c9d1ee;text-decoration:none;display:block;padding:5px 0}
+footer a:hover{color:#fff}
+footer .logo{color:#fff;margin-bottom:14px}
+footer .legal{border-top:1px solid #ffffff1f;margin-top:52px;padding-top:24px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:14px}
+
+.page{display:none}
+.page.on{display:block}
+.phead{color:#fff;padding:clamp(56px,7vw,96px) max(5vw,16px) clamp(44px,5vw,72px)}
+.phead h1{color:#fff;max-width:20ch}
+.phead .lead{margin:0;color:#c9d1ee}
+.fgroups{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px}
+@media(max-width:860px){.fgroups{grid-template-columns:minmax(0,1fr)}.fside{display:none}}
+.fside{position:sticky;top:100px;align-self:start;display:grid;gap:2px}
+.fside a{color:var(--soft);text-decoration:none;padding:10px 12px;border-radius:9px;font-weight:600;font-size:15px}
+.fside a:hover{background:var(--tint);color:var(--ink)}
+.fg{padding-bottom:52px;margin-bottom:52px;border-bottom:1px solid var(--line)}
+.fg:last-child{border:0;margin:0;padding:0}
+.fitems{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+.fitems .card{padding:24px}
+.fitems h3{font-size:17px;margin-bottom:6px}
+.fitems .tag{margin-top:14px}
+
+form .f{display:grid;gap:6px;margin-bottom:16px}
+form label,.flabel{font-weight:700;font-size:15px}
+input,select,textarea{font:16px var(--f);padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);min-height:50px;width:100%}
+.phone{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.phone span{display:grid;place-items:center;padding:0 14px;border:1px solid var(--line);border-radius:11px;background:var(--tint);font-weight:600}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.slots button{min-height:48px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font:600 14px var(--f);cursor:pointer;line-height:1.25;padding:6px}
+.slots button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.err{color:var(--red);font-size:14px;min-height:1em;font-weight:600}
+.hp{position:absolute;left:-9999px}
+.big404{font-size:clamp(80px,14vw,160px);font-weight:800;color:var(--red);line-height:1;margin:0;letter-spacing:-.05em}
+.wa{display:inline-flex;align-items:center;gap:8px;color:inherit;font-weight:600;text-decoration:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header id="hdr">
+ <div class="hd">
+  <a class="logo" href="#home"><b aria-hidden="true"></b>UnName</a>
+  <nav class="main" id="nav">
+   <a href="#features" data-ms="Ciri-ciri">Features</a>
+   <a href="#pricing" data-ms="Harga">Pricing</a>
+   <a href="#services" data-ms="Perkhidmatan">Services</a>
+   <a href="#resources" data-ms="Sumber">Resources</a>
+   <a href="#help" data-ms="Bantuan">Help</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Bahasa">
+   <button type="button" id="lEn" aria-pressed="true">EN</button>
+   <button type="button" id="lMs" aria-pressed="false">BM</button>
+  </div>
+  <a class="signin" href="#signin" data-ms="Log masuk">Sign in</a>
+  <a class="btn" href="#demo" data-ms="Tempah demo">Book a demo</a>
+  <button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<div class="page" data-p="home">
+
+<section class="band hero songket">
+ <div class="wrap">
+  <div>
+   <span class="pill"><i data-ms="Baharu">New</i><span data-ms="Sedia untuk pelaporan pemilik benefisial SSM">Ready for SSM beneficial ownership reporting</span></span>
+   <h1 data-ms="Urus seluruh firma anda dalam satu platform awan.">Run your whole practice in one cloud platform.</h1>
+   <p class="lead" data-ms="Dibina untuk setiausaha syarikat di Malaysia. Jangan terlepas tarikh akhir SSM lagi, dan kurangkan kerja kertas untuk setiap klien.">Built for Malaysian company secretaries. Never miss an SSM deadline again, and cut the paperwork behind every client.</p>
+   <div class="row">
+    <a class="btn" href="#demo" data-ms="Tempah demo">Book a demo</a>
+    <a class="btn ghost" href="#start" data-ms="Cuba percuma">Start free</a>
+   </div>
+   <div class="reassure"><span data-ms="Tiada yuran persediaan">No setup fee</span><span data-ms="Tiada yuran penyelenggaraan tahunan">No annual maintenance fee</span><span data-ms="Tanpa VPN">No VPN</span></div>
+  </div>
+  <div class="shot">
+   <div class="browser" role="img" aria-label="UnName dashboard">
+    <div class="bbar"><i></i><i></i><i></i><span>app.unname.my/deadlines</span></div>
+    <div class="app">
+     <div class="side" id="mockSide"></div>
+     <div class="amain" id="mockMain"></div>
+    </div>
+   </div>
+   <div class="float"><i>✓</i><div><b data-ms="Penyata tahunan diserahkan">Annual return lodged</b><span data-ms="Seri Mutiara Holdings Sdn Bhd · baru sahaja">Seri Mutiara Holdings Sdn Bhd · just now</span></div></div>
+  </div>
+ </div>
+</section>
+
+<div class="trust">
+ <div class="wrap">
+  <span><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span data-ms="Dihoskan di Malaysia, sandaran harian">Hosted in Malaysia, backed up daily</span></span>
+  <span><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span data-ms="Dibina untuk Akta Syarikat 2016">Built for the Companies Act 2016</span></span>
+  <span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span data-ms="Direka mengikut PDPA 2010">Designed around PDPA 2010</span></span>
+  <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-ms="Pelan bulanan, batal bila-bila masa">Monthly plans, cancel anytime</span></span>
+ </div>
+</div>
+
+<section class="band">
+ <div class="wrap">
+  <h2 data-ms="Hamparan elektronik tidak dibina untuk mengurus firma.">Spreadsheets were never built to run a firm.</h2>
+  <p class="lead" data-ms="Kebanyakan firma masih menjejak ratusan Sdn Bhd melalui fail, sembang WhatsApp dan peringatan di telefon seseorang.">Most practices still track hundreds of Sdn Bhds across folders, WhatsApp chats and reminders on someone's phone.</p>
+  <div class="pain" id="pain"></div>
+ </div>
+</section>
+
+<section class="band tint">
+ <div class="wrap">
+  <h2 data-ms="Tiga perkara yang UnName lakukan untuk firma anda">Three things UnName does for your firm</h2>
+  <div class="grid g3" style="margin-top:40px" id="pillars"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2 data-ms="Semua keperluan firma anda, di satu tempat">Everything your practice runs on, in one place</h2>
+  <p class="lead" data-ms="Dari borang pendaftaran klien pertama hingga penyerahan terakhir ke SSM, setiap langkah ada dalam UnName.">From the first client onboarding form to the final SSM lodgement, every step lives in UnName.</p>
+  <div class="tour" id="tour"></div>
+ </div>
+</section>
+
+<section class="band dark songket">
+ <div class="wrap">
+  <h2 data-ms="Sedia digunakan dalam satu petang">Up and running in an afternoon</h2>
+  <p class="lead" data-ms="Tiada pemasangan, tiada projek IT. Pasukan kami boleh memindahkan rekod anda untuk anda.">No installation, no IT project. Our team can move your records over for you.</p>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="band tint">
+ <div class="wrap">
+  <h2 data-ms="Harga mudah yang berkembang bersama rekod anda">Simple pricing that grows with your records</h2>
+  <p class="lead" data-ms="Bayar mengikut bilangan syarikat yang anda urus, bukan bilangan kakitangan. Tambah seluruh pasukan anda tanpa kos tambahan.">Pay for the number of companies you manage, not the number of staff. Add your whole team at no extra cost.</p>
+  <div class="plans" id="plansHome"></div>
+  <p style="margin-top:26px;font-weight:700"><a href="#pricing" data-ms="Lihat harga penuh dan perbandingan pelan →">See full pricing and the plan comparison →</a></p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2 data-ms="Kata firma">What firms say</h2>
+  <div class="grid g3" style="margin-top:30px" id="quotes"></div>
+  <p class="note" style="margin-top:14px" data-ms="Tempat simpanan: petikan dan logo pelanggan sebenar dimasukkan selepas kebenaran bertulis diberi.">Placeholder: real customer quotes and logos go here once the firms give written permission.</p>
+ </div>
+</section>
+
+<section class="band tint">
+ <div class="wrap" style="max-width:880px">
+  <h2 data-ms="Soalan lazim sebelum bermula">Questions firms ask before they start</h2>
+  <div id="faq" style="margin-top:20px"></div>
+ </div>
+</section>
+
+<section class="band dark songket closer">
+ <div class="wrap">
+  <h2 data-ms="Lihat UnName dengan rekod anda sendiri">See UnName with your own records</h2>
+  <p class="lead" data-ms="Panggilan video 30 minit bersama pasukan kami, dalam Bahasa Inggeris atau Bahasa Melayu.">A 30-minute video call with our team, in English or Bahasa Melayu.</p>
+  <div class="row"><a class="btn" href="#demo" data-ms="Tempah demo">Book a demo</a><a class="btn ghost" href="#start" data-ms="Cuba percuma">Start free</a></div>
+ </div>
+</section>
+</div>
+
+<!-- FEATURES -->
+<div class="page" data-p="features">
+ <div class="phead songket"><div class="wrap"><h1 data-ms="Setiap ciri, dikumpulkan mengikut kerja">Every feature, grouped by the work it does</h1><p class="lead" data-ms="Semak apa yang UnName liputi. Setiap ciri menunjukkan pelan yang menyertakannya.">Check exactly what UnName covers. Each feature shows which plan includes it.</p></div></div>
+ <section class="band"><div class="wrap fgroups"><nav class="fside" id="fside" aria-label="Feature groups"></nav><div id="fgroups"></div></div></section>
+ <section class="band dark songket closer"><div class="wrap"><h2 data-ms="Mahu lihat ciri ini secara langsung?">Want to see these in action?</h2><div class="row"><a class="btn" href="#demo" data-ms="Tempah demo">Book a demo</a><a class="btn ghost" href="#start" data-ms="Cuba percuma">Start free</a></div></div></section>
+</div>
+
+<!-- PRICING -->
+<div class="page" data-p="pricing">
+ <div class="phead songket"><div class="wrap"><h1 data-ms="Harga yang berkembang bersama rekod anda">Pricing that scales with your records</h1><p class="lead" data-ms="Dibilkan bulanan dalam Ringgit Malaysia. Tiada kontrak tahunan, tiada yuran persediaan, kakitangan tanpa had.">Billed monthly in Malaysian Ringgit. No annual lock-in, no setup fee, unlimited staff.</p></div></div>
+ <section class="band"><div class="wrap">
+  <div class="plans" id="plansFull"></div>
+  <div class="card calc">
+   <label for="recs"><span data-ms="Berapa banyak syarikat yang anda urus?">How many companies do you manage?</span> <span id="recsOut" style="color:var(--red)"></span></label>
+   <input type="range" id="recs" min="50" max="2000" step="50" value="150">
+   <div class="calcout">
+    <div><small class="note">Standard</small><strong id="cStd"></strong><span class="note" data-ms="sebulan, tidak termasuk SST">per month, excluding SST</span></div>
+    <div><small class="note">Advance</small><strong id="cAdv"></strong><span class="note" data-ms="sebulan, tidak termasuk SST">per month, excluding SST</span></div>
+   </div>
+  </div>
+  <p class="note" style="margin-top:12px" data-ms="Harga contoh untuk reka letak. Harga pelan muktamad akan disahkan.">Sample prices for layout. Final plan prices to be confirmed.</p>
+
+  <h2 style="margin-top:80px" data-ms="Bandingkan pelan">Compare plans</h2>
+  <div class="scroll"><table id="cmp"><thead><tr><th data-ms="Ciri">Feature</th><th class="c">Standard</th><th class="c">Advance</th></tr></thead><tbody></tbody></table></div>
+
+  <h2 style="margin-top:80px" data-ms="Kredit bayar ikut guna">Pay-per-use credits</h2>
+  <p class="lead" data-ms="Kredit ialah unit prabayar untuk tindakan yang dikenakan fi, seperti semakan identiti. Satu kredit bernilai RM1. Beli hanya bila perlu; ia tidak luput.">A credit is a prepaid unit for actions that carry a fee, such as an identity check. One credit is RM1. Buy them only when you need them; they never expire.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th data-ms="Tindakan">Action</th><th data-ms="Kredit">Credits</th><th data-ms="Liputan">What it covers</th></tr></thead><tbody id="credits"></tbody></table></div>
+
+  <h2 style="margin-top:80px" data-ms="Soalan bil">Billing questions</h2>
+  <div id="faqBill"></div>
+ </div></section>
+ <section class="band dark songket closer"><div class="wrap"><h2 data-ms="Tidak pasti pelan mana sesuai?">Not sure which plan fits?</h2><p class="lead" data-ms="Beritahu kami berapa syarikat yang anda urus dan kami cadangkan susunan yang sesuai.">Tell us how many companies you manage and we'll suggest the right setup.</p><div class="row"><a class="btn" href="#demo" data-ms="Tempah demo">Book a demo</a><a class="btn ghost" href="#start" data-ms="Cuba percuma">Start free</a></div></div></section>
+</div>
+
+<!-- SERVICES -->
+<div class="page" data-p="services">
+ <div class="phead songket"><div class="wrap"><h1 data-ms="Bantuan melangkaui perisian">Help beyond the software</h1><p class="lead" data-ms="Pasukan kami di Malaysia boleh memindahkan data, melatih kakitangan dan menyediakan UnName mengikut cara firma anda bekerja.">Our Malaysian team can move your data, train your staff and set UnName up the way your firm works.</p></div></div>
+ <section class="band"><div class="wrap grid g2" id="svc"></div></section>
+ <section class="band dark songket closer"><div class="wrap"><h2 data-ms="Bincang dengan kami tentang susunan anda">Talk to us about your setup</h2><div class="row"><a class="btn" href="#demo" data-ms="Tempah demo">Book a demo</a><a class="btn ghost" href="#start" data-ms="Cuba percuma">Start free</a></div></div></section>
+</div>
+
+<!-- CLIENT PORTAL -->
+<div class="page" data-p="client-portal">
+ <div class="phead songket"><div class="wrap"><h1 data-ms="Portal yang klien anda benar-benar guna">A portal your clients will actually use</h1><p class="lead" data-ms="Beri setiap syarikat klien ruang berjenama untuk menandatangani, memuat naik dan memuat turun, tanpa e-mel berulang-alik.">Give every client company a branded place to sign, upload and download, without email back and forth.</p></div></div>
+ <section class="band"><div class="wrap grid g2" style="align-items:center">
+  <div>
+   <h2 data-ms="Apa yang klien anda boleh lakukan">What your clients can do</h2>
+   <ul class="ticks" id="portalList" style="margin:20px 0 28px"></ul>
+   <a class="btn" href="#signup-client" data-ms="Pendaftaran klien">Client registration</a>
+  </div>
+  <div class="fx"><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>portal.firmaanda.my</span></div><div class="mini" id="portalMock"></div></div></div>
+ </div></section>
+ <section class="band tint"><div class="wrap" style="max-width:880px">
+  <h2 data-ms="Mesej untuk dihantar kepada klien">A message you can send your clients</h2>
+  <p class="lead" data-ms="Salin ke dalam e-mel atau WhatsApp untuk memperkenalkan portal.">Copy this into an email or WhatsApp to introduce the portal.</p>
+  <div class="card"><p id="script" style="color:var(--ink)" data-ms="Tuan/Puan yang dihormati, kami kini menggunakan portal dalam talian yang selamat untuk rekod syarikat anda. Anda boleh menandatangani dokumen, memuat naik kad pengenalan dan memuat turun daftar syarikat pada bila-bila masa melalui satu pautan. Jemputan akan dihantar ke e-mel anda tidak lama lagi. Sila balas mesej ini jika ada sebarang pertanyaan.">Dear Sir/Madam, we've moved to a secure online portal for your company records. You can now sign documents, upload your MyKad or passport and download your registers at any time from one link. You'll receive an invitation email shortly. If you have any questions, just reply to this message.</p>
+  <div class="row" style="margin-top:18px"><button class="btn ghost" id="copyScript" data-ms="Salin mesej">Copy message</button><span class="note" id="copied"></span></div></div>
+ </div></section>
+</div>
+
+<!-- RESOURCES -->
+<div class="page" data-p="resources">
+ <div class="phead songket"><div class="wrap"><h1 data-ms="Panduan untuk firma setiausaha moden">Guides for running a modern practice</h1><p class="lead" data-ms="Panduan ringkas tentang tarikh akhir berkanun, penyerahan SSM dan berpindah dari hamparan elektronik.">Plain guides on statutory deadlines, SSM lodgements and moving off spreadsheets.</p></div></div>
+ <section class="band"><div class="wrap">
+  <div class="grid g3" id="posts"></div>
+  <div class="card songket" style="margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:center;color:#fff;border:0">
+   <div><h2 style="color:#fff" data-ms="Senarai semak tarikh akhir tahunan">The yearly SSM deadline checklist</h2><p style="color:#c9d1ee" data-ms="Setiap tarikh berkanun di bawah Akta Syarikat 2016 yang perlu dijejak oleh firma setiausaha, dalam satu halaman.">Every statutory date under the Companies Act 2016 a secretarial firm needs to track, on one page.</p></div>
+   <form id="clForm" novalidate>
+    <div class="f"><label for="clEmail" style="color:#fff" data-ms="E-mel kerja">Work email</label><input id="clEmail" type="email" autocomplete="email" placeholder="anda@firma.my"></div>
+    <button class="btn" type="submit" data-ms="Dapatkan senarai semak">Get the checklist</button>
+    <p class="err" id="clMsg" style="color:#ffb3bf"></p>
+   </form>
+  </div>
+  <div class="grid g2" style="margin-top:48px">
+   <a class="card" href="#help" style="text-decoration:none;color:inherit"><h3 data-ms="Panduan pengguna">User guides</h3><p data-ms="Bantuan langkah demi langkah untuk setiap skrin dalam UnName.">Step-by-step help for every screen in UnName.</p></a>
+   <a class="card" href="#help" style="text-decoration:none;color:inherit"><h3 data-ms="Tutorial video">Video tutorials</h3><p data-ms="Panduan ringkas tugasan biasa, dalam BM dan BI.">Short walk-throughs of common tasks, in English and BM.</p></a>
+  </div>
+ </div></section>
+</div>
+
+<!-- SECURITY -->
+<div class="page" data-p="security">
+ <div class="phead songket"><div class="wrap"><h1 data-ms="Bagaimana kami menjaga rekod anda">How we keep your records safe</h1><p class="lead" data-ms="Jawapan yang diperlukan oleh pasukan IT dan risiko anda, di satu tempat.">The answers your IT and risk team will ask for, in one place.</p></div></div>
+ <section class="band"><div class="wrap grid g3" id="sec"></div></section>
+</div>
+
+<!-- ABOUT -->
+<div class="page" data-p="about">
+ <div class="phead songket"><div class="wrap"><h1 data-ms="Kami membina perisian untuk firma yang memastikan syarikat Malaysia patuh">We build software for the firms that keep Malaysian companies compliant</h1></div></div>
+ <section class="band"><div class="wrap grid g2">
+  <div><h2 data-ms="Kisah kami">Our story</h2><p class="lead" data-ms="UnName bermula dengan satu pemerhatian mudah: orang yang bertanggungjawab ke atas rekod berkanun setiap Sdn Bhd masih bekerja dengan hamparan elektronik. Kami mahu memberi mereka satu tempat yang tenang dan boleh dipercayai untuk mengurus firma.">UnName started with a simple observation: the people responsible for every Sdn Bhd's statutory records were still doing the work in spreadsheets. We set out to give them one calm, reliable place to run their practice.</p></div>
+  <div><h2 data-ms="Misi kami">Our mission</h2><p class="lead" data-ms="Tiada firma patut terlepas penyerahan kerana alat yang digunakan. Kami membina untuk peraturan Malaysia, menetapkan harga yang adil, dan menjawab bila anda menghubungi.">No firm should miss a lodgement because of a tool. We build for Malaysian rules, price fairly, and answer when you call.</p>
+  <div class="row"><a class="btn ghost" href="#careers" data-ms="Kerjaya">Careers</a><a class="btn ghost" href="#careers" data-ms="Latihan industri">Internships</a></div></div>
+ </div></section>
+ <section class="band tint"><div class="wrap"><h2 data-ms="Pasukan">Team</h2><div class="grid g4" style="margin-top:24px" id="team"></div><p class="note" style="margin-top:12px" data-ms="Tempat simpanan: foto dan nama pasukan akan dibekalkan.">Placeholder: team photos and names to be supplied.</p></div></section>
+</div>
+
+<!-- DEMO -->
+<div class="page" data-p="demo">
+ <div class="phead songket"><div class="wrap"><h1 data-ms="Tempah demo">Book a demo</h1><p class="lead" data-ms="Panggilan video 30 minit, disesuaikan untuk firma anda. Waktu Malaysia (MYT).">A 30-minute video call, tailored to your firm. Malaysia time (MYT).</p></div></div>
+ <section class="band"><div class="wrap grid g2">
+  <div>
+   <h2 data-ms="Kenapa tempah panggilan">Why book a call</h2>
+   <ul class="ticks" id="whyDemo" style="margin:20px 0 32px"></ul>
+   <p class="note" data-ms="Lebih suka berbual? WhatsApp kami di">Prefer to chat? WhatsApp us at</p>
+   <a class="wa" href="https://wa.me/60355550100">+60 3-5555 0100</a>
+   <p class="note" style="margin-top:6px" data-ms="Isnin hingga Jumaat, 9 pagi hingga 6 petang. Nombor contoh.">Monday to Friday, 9am to 6pm. Sample number.</p>
+  </div>
+  <form class="card" id="demoForm" novalidate>
+   <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <div class="f"><label for="dName" data-ms="Nama anda">Your name</label><input id="dName" autocomplete="name"></div>
+   <div class="f"><label for="dFirm" data-ms="Nama firma">Firm name</label><input id="dFirm" autocomplete="organization"></div>
+   <div class="f"><label for="dEmail" data-ms="E-mel kerja">Work email</label><input id="dEmail" type="email" autocomplete="email"></div>
+   <div class="f"><label for="dPhone" data-ms="Nombor telefon">Phone number</label><div class="phone"><span>+60</span><input id="dPhone" type="tel" autocomplete="tel-national" placeholder="12-345 6789"></div></div>
+   <div class="f"><label for="dState" data-ms="Negeri">State</label><select id="dState"></select></div>
+   <div class="f"><label for="dRecs" data-ms="Bilangan syarikat yang diurus">Companies you manage</label><select id="dRecs"></select></div>
+   <div class="f"><label for="dLang" data-ms="Bahasa panggilan">Call language</label><select id="dLang"></select></div>
+   <div class="f"><span class="flabel" data-ms="Pilih masa (MYT)">Pick a time (MYT)</span><div class="slots" id="slots"></div></div>
+   <p class="err" id="dErr" role="alert"></p>
+   <button class="btn" type="submit" style="width:100%" data-ms="Tempah demo saya">Book my demo</button>
+  </form>
+ </div></section>
+</div>
+
+<!-- THANK YOU -->
+<div class="page" data-p="thanks">
+ <section class="band"><div class="wrap" style="max-width:760px;text-align:center">
+  <h1 data-ms="Terima kasih, demo anda telah ditempah">Thanks, your demo is booked</h1>
+  <p class="lead" id="tyMsg" style="margin-inline:auto"></p>
+  <p class="note" style="margin-top:28px" data-ms="Laman pratonton ini belum menghantar tempahan ke mana-mana.">This preview site doesn't send bookings anywhere yet.</p>
+  <a class="btn ghost" href="#home" data-ms="Kembali ke laman utama">Back to home</a>
+ </div></section>
+</div>
+
+<div class="page" data-p="simple">
+ <div class="phead songket"><div class="wrap"><h1 id="sTitle"></h1><p class="lead" id="sLead"></p></div></div>
+ <section class="band"><div class="wrap"><div class="row"><a class="btn" href="#demo" data-ms="Tempah demo">Book a demo</a><a class="btn ghost" href="#home" data-ms="Kembali ke laman utama">Back to home</a></div></div></section>
+</div>
+
+<div class="page" data-p="404">
+ <section class="band"><div class="wrap" style="text-align:center">
+  <p class="big404">404</p><h2 data-ms="Halaman tidak ditemui">We couldn't find that page</h2>
+  <p class="lead" style="margin-inline:auto" data-ms="Cuba salah satu daripada ini.">Try one of these instead.</p>
+  <div class="row" style="justify-content:center"><a class="btn" href="#home" data-ms="Laman utama">Home</a><a class="btn ghost" href="#features" data-ms="Ciri-ciri">Features</a><a class="btn ghost" href="#pricing" data-ms="Harga">Pricing</a></div>
+ </div></section>
+</div>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <div><a class="logo" href="#home"><b aria-hidden="true"></b>UnName</a><p data-ms="Perisian setiausaha syarikat berasaskan awan untuk firma profesional di Malaysia.">Cloud company secretary software for professional firms in Malaysia.</p></div>
+   <div><h4 data-ms="Produk">Product</h4><a href="#features" data-ms="Ciri-ciri">Features</a><a href="#pricing" data-ms="Harga">Pricing</a><a href="#client-portal" data-ms="Portal klien">Client portal</a><a href="#security" data-ms="Keselamatan">Security</a></div>
+   <div><h4 data-ms="Syarikat">Company</h4><a href="#about" data-ms="Tentang kami">About</a><a href="#careers" data-ms="Kerjaya">Careers</a><a href="#careers" data-ms="Latihan industri">Internships</a><a href="#services" data-ms="Perkhidmatan">Services</a></div>
+   <div><h4 data-ms="Sumber">Resources</h4><a href="#resources" data-ms="Blog">Blog</a><a href="#help" data-ms="Panduan pengguna">User guides</a><a href="#help" data-ms="Tutorial video">Video tutorials</a><a href="#demo" data-ms="Tempah demo">Book a demo</a></div>
+   <div><h4 data-ms="Undang-undang">Legal</h4><a href="#terms" data-ms="Terma perkhidmatan">Terms of service</a><a href="#privacy" data-ms="Notis privasi (PDPA)">Privacy notice (PDPA)</a><a href="#security" data-ms="Keselamatan data">Data security</a><a href="#cookies" data-ms="Tetapan kuki">Cookie settings</a></div>
+  </div>
+  <div class="legal">
+   <span data-ms="© 2026 UnName Sdn Bhd (No. Pendaftaran akan diisi). Alamat berdaftar, Kuala Lumpur.">© 2026 UnName Sdn Bhd (Registration No. to be added). Registered address, Kuala Lumpur.</span>
+   <span>hello@unname.my · +60 3-5555 0100</span>
+  </div>
+ </div>
+</footer>
+
+<div class="mbar"><a class="btn ghost" href="#start" data-ms="Cuba percuma">Start free</a><a class="btn" href="#demo" data-ms="Tempah demo">Book a demo</a></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let lang='en';
+try{lang=localStorage.getItem('unname-lang')||'en'}catch{}
+const L=p=>Array.isArray(p)?p[lang==='ms'?1:0]:p;
+const loc=()=>lang==='ms'?'ms-MY':'en-MY';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const I={
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18.5 14.8c1.6.8 2.7 2.6 3 5.2"/>',
+ doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
+ db:'<ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+ up:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+ alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 18h.01"/>',
+ chat:'<path d="M4 5h16v11H8l-4 4z"/>'
+};
+const ic=k=>`<div class="ico"><svg viewBox="0 0 24 24">${I[k]}</svg></div>`;
+
+/* ---------- content ---------- */
+const PLANS=[
+ {n:'Standard',p:89,d:['For smaller practices getting off spreadsheets.','Untuk firma kecil yang mahu berhenti guna hamparan.'],f:[['Company records and statutory registers','Rekod syarikat dan daftar berkanun'],['SSM deadline reminders','Peringatan tarikh akhir SSM'],['Templates and statutory forms','Templat dan borang berkanun'],['Unlimited staff','Kakitangan tanpa had'],['Email and WhatsApp support','Sokongan e-mel dan WhatsApp']]},
+ {n:'Advance',p:149,rec:1,d:['For growing firms that want clients online.','Untuk firma berkembang yang mahu klien dalam talian.'],f:[['Everything in Standard','Semua dalam Standard'],['Client portal and onboarding form','Portal klien dan borang pendaftaran'],['E-signature and e-KYC','Tandatangan elektronik dan e-KYC'],['MBRS and XBRL preparation','Penyediaan MBRS dan XBRL'],['Priority support and training','Sokongan keutamaan dan latihan']]}
+];
+const RM=n=>'RM'+n.toLocaleString('en-MY');
+
+function render(){
+ document.documentElement.lang=lang==='ms'?'ms':'en';
+ $('lEn').setAttribute('aria-pressed',lang==='en');$('lMs').setAttribute('aria-pressed',lang==='ms');
+ document.querySelectorAll('[data-ms]').forEach(e=>{if(e.dataset.en==null)e.dataset.en=e.textContent;e.textContent=lang==='ms'?e.dataset.ms:e.dataset.en});
+
+ // hero mock
+ $('mockSide').innerHTML='<b>UnName</b>'+[['Deadlines','Tarikh akhir'],['Companies','Syarikat'],['Documents','Dokumen'],['Clients','Klien'],['Billing','Bil'],['Team','Pasukan']].map((x,i)=>`<span${i?'':' class="on"'}>${L(x)}</span>`).join('');
+ const d=n=>L([n+(n>1?' days':' day'),n+' hari']);
+ $('mockMain').innerHTML=`<h4>${L(['Upcoming deadlines','Tarikh akhir akan datang'])}</h4><div class="kpis"><div class="kpi r"><small>${L(['Due this week','Minggu ini'])}</small><strong>4</strong></div><div class="kpi"><small>${L(['Due this month','Bulan ini'])}</small><strong>17</strong></div><div class="kpi"><small>${L(['Lodged on time','Diserah tepat masa'])}</small><strong>100%</strong></div></div><div class="dl">`+[
+  [['Annual return · s.68','Penyata tahunan · s.68'],'Bunga Raya Logistik Sdn Bhd',2,'r'],
+  [['Financial statements · s.259','Penyata kewangan · s.259'],'Lumen Studio Sdn Bhd',4,'r'],
+  [['Directors\u2019 circular resolution','Resolusi pekeliling pengarah'],'Kestrel Trading Sdn Bhd',9,'a'],
+  [['Register of members update','Kemas kini daftar ahli'],'Orkid Foods Sdn Bhd',12,'a'],
+  [['Beneficial ownership review','Semakan pemilik benefisial'],'Tern Capital Berhad',21,'g']
+ ].map(([t,c,n,k])=>`<div><span>${L(t)}<small>${c}</small></span><em class="${k}">${d(n)}</em></div>`).join('')+'</div>';
+
+ $('pain').innerHTML=[
+  [['Missed deadlines','Tarikh akhir terlepas'],['One late annual return means an SSM compound, an unhappy client and a late night fixing it.','Satu penyata tahunan lewat bermakna kompaun SSM, klien tidak puas hati dan kerja hingga lewat malam.']],
+  [['Spreadsheet chaos','Hamparan bercelaru'],['Several versions of the same register, and no one sure which is current.','Beberapa versi daftar yang sama, dan tiada siapa pasti yang mana terkini.']],
+  [['Slow client requests','Permintaan klien lambat'],['Clients wait days for a document that should take a minute to find and send.','Klien menunggu berhari-hari untuk dokumen yang sepatutnya siap dalam seminit.']]
+ ].map(([t,p])=>`<div><strong>${L(t)}</strong><p>${L(p)}</p></div>`).join('');
+
+ $('pillars').innerHTML=[
+  ['shield',['Stay compliant','Kekal patuh'],['Automatic SSM deadline reminders, plus statutory forms and registers that follow the Companies Act 2016.','Peringatan tarikh akhir SSM automatik, serta borang dan daftar berkanun mengikut Akta Syarikat 2016.']],
+  ['clock',['Save time','Jimat masa'],['Templates, e-signature, e-KYC and one-click document generation.','Templat, tandatangan elektronik, e-KYC dan penjanaan dokumen satu klik.']],
+  ['users',['Look modern to clients','Tampil moden kepada klien'],['A branded client portal and an online onboarding form.','Portal klien berjenama dan borang pendaftaran dalam talian.']]
+ ].map(([i,t,p])=>`<div class="card">${ic(i)}<h3>${L(t)}</h3><p>${L(p)}</p></div>`).join('');
+
+ const ln=(a,b,c='')=>`<div class="l"><b>${L(a)}</b><span class="${c}">${L(b)}</span></div>`;
+ const mock={
+  records:ln('Seri Mutiara Holdings Sdn Bhd',['Active · 3 directors','Aktif · 3 pengarah'])+ln('Lumen Studio Sdn Bhd',['Active · 2 directors','Aktif · 2 pengarah'])+ln('Kestrel Trading Sdn Bhd',['Active · 5 members','Aktif · 5 ahli'])+ln('Orkid Foods Sdn Bhd',['Dormant','Dorman']),
+  reminders:ln(['Annual return','Penyata tahunan'],['in 2 days','dalam 2 hari'],'x')+'<div class="bar"><i style="width:92%"></i></div>'+ln(['Financial statements','Penyata kewangan'],['in 18 days','dalam 18 hari'])+'<div class="bar"><i style="width:55%"></i></div>'+ln(['Beneficial ownership','Pemilik benefisial'],['in 30 days','dalam 30 hari'])+'<div class="bar"><i style="width:22%"></i></div>',
+  templates:ln(['Directors\u2019 resolution','Resolusi pengarah'],['Generate','Jana'])+ln(['Notice of change of address','Notis pertukaran alamat'],['Generate','Jana'])+ln(['Share transfer form','Borang pindahan saham'],['Generate','Jana'])+ln(['Appointment of director','Pelantikan pengarah'],['Generate','Jana']),
+  sign:ln(['Resolution · Lumen Studio','Resolusi · Lumen Studio'],['2 of 3 signed','2 daripada 3 ditandatangani'])+'<div class="bar"><i style="width:66%"></i></div>'+ln(['e-KYC · New director (MyKad)','e-KYC · Pengarah baharu (MyKad)'],['Verified','Disahkan'],'y')+ln(['e-KYC · Shareholder (passport)','e-KYC · Pemegang saham (pasport)'],['Pending','Menunggu']),
+  portal:ln(['Client: Bunga Raya Logistik','Klien: Bunga Raya Logistik'],['3 tasks','3 tugasan'])+ln(['Sign resolution','Tandatangan resolusi'],['Action needed','Perlu tindakan'],'x')+ln(['Download register of members','Muat turun daftar ahli'],['Ready','Sedia']),
+  filing:ln(['MBRS XBRL file · FY2026','Fail XBRL MBRS · TK2026'],['Validated','Disahkan'],'y')+ln(['Annual return pack','Pakej penyata tahunan'],['Ready to lodge','Sedia diserah'])+ln(['Lodgement history','Sejarah penyerahan'],['12 lodgements','12 penyerahan'])
+ };
+ $('tour').innerHTML=[
+  ['records',['Company records','Rekod syarikat'],['Every Sdn Bhd and Berhad, with its directors, members and officers, in one searchable place. Registers update themselves.','Setiap Sdn Bhd dan Berhad, bersama pengarah, ahli dan pegawainya, di satu tempat yang boleh dicari. Daftar dikemas kini secara automatik.'],[['Statutory registers kept current','Daftar berkanun sentiasa terkini'],['Full change history per company','Sejarah perubahan penuh setiap syarikat'],['Import from your spreadsheets','Import dari hamparan anda']]],
+  ['reminders',['SSM deadline reminders','Peringatan tarikh akhir SSM'],['UnName works out each company\u2019s statutory dates from its incorporation and financial year end, and warns the right person in time.','UnName mengira tarikh berkanun setiap syarikat dari tarikh pemerbadanan dan akhir tahun kewangan, dan memaklumkan orang yang betul tepat pada masanya.'],[['Annual return and financial statement dates calculated','Tarikh penyata tahunan dan penyata kewangan dikira'],['Reminders by email and on the dashboard','Peringatan melalui e-mel dan papan pemuka'],['Every deadline for the month at a glance','Semua tarikh akhir sebulan sekali imbas']]],
+  ['templates',['Templates and statutory forms','Templat dan borang berkanun'],['Turn company data into finished resolutions, notices and forms in one click, in English or BM.','Tukar data syarikat kepada resolusi, notis dan borang siap dengan satu klik, dalam BI atau BM.'],[['Forms kept up to date with SSM changes','Borang dikemas kini mengikut perubahan SSM'],['Your own firm templates','Templat firma anda sendiri'],['Documents filed to the right company','Dokumen difailkan ke syarikat yang betul']]],
+  ['sign',['E-signature and e-KYC','Tandatangan elektronik dan e-KYC'],['Collect signatures and verify MyKad or passport holders online, without printing or chasing.','Kumpul tandatangan dan sahkan pemegang MyKad atau pasport dalam talian, tanpa mencetak atau mengejar.'],[['Sign from any phone','Tandatangan dari mana-mana telefon'],['Identity checks for new directors and members','Semakan identiti untuk pengarah dan ahli baharu'],['Signed copies stored automatically','Salinan bertandatangan disimpan automatik']]],
+  ['portal',['Client portal','Portal klien'],['A branded space where clients sign, upload and download on their own.','Ruang berjenama di mana klien menandatangani, memuat naik dan memuat turun sendiri.'],[['Online onboarding form','Borang pendaftaran dalam talian'],['Clients see only their own companies','Klien hanya melihat syarikat mereka'],['Fewer emails, calls and WhatsApp messages','Kurang e-mel, panggilan dan mesej WhatsApp']]],
+  ['filing',['MBRS and XBRL','MBRS dan XBRL'],['Prepare financial statements for MBRS and annual return packs from the records you already keep.','Sediakan penyata kewangan untuk MBRS dan pakej penyata tahunan daripada rekod sedia ada.'],[['XBRL preparation for MBRS','Penyediaan XBRL untuk MBRS'],['Lodgement packs ready for SSM','Pakej penyerahan sedia untuk SSM'],['A history of every lodgement','Sejarah setiap penyerahan']]]
+ ].map(([k,t,p,l])=>`<div class="feat"><div><h3 style="font-size:clamp(24px,2.4vw,30px);letter-spacing:-.02em">${L(t)}</h3><p class="lead" style="font-size:17px">${L(p)}</p><ul>${l.map(x=>`<li>${L(x)}</li>`).join('')}</ul></div><div class="fx"><div class="browser"><div class="bbar"><i></i><i></i><i></i></div><div class="mini">${mock[k]}</div></div></div></div>`).join('');
+
+ $('steps').innerHTML=[
+  [['Sign up','Daftar'],['Create your firm account in two minutes. No card needed for the trial.','Cipta akaun firma dalam dua minit. Tiada kad diperlukan untuk percubaan.']],
+  [['Import records','Import rekod'],['Upload your spreadsheet, or let our team migrate your data.','Muat naik hamparan anda, atau biar pasukan kami pindahkan data anda.']],
+  [['Set reminders','Tetapkan peringatan'],['Deadlines are worked out from each company\u2019s dates. Choose who is told and when.','Tarikh akhir dikira dari tarikh setiap syarikat. Pilih siapa dimaklumkan dan bila.']],
+  [['Invite clients','Jemput klien'],['Send clients a link to their own portal by email or WhatsApp.','Hantar pautan portal kepada klien melalui e-mel atau WhatsApp.']]
+ ].map(([t,p],i)=>`<div><span class="stepn">${i+1}</span><span class="ln"></span><h3>${L(t)}</h3><p>${L(p)}</p></div>`).join('');
+
+ const plan=x=>`<div class="card plan${x.rec?' rec':''}">${x.rec?`<span class="tag">${L(['Most popular','Paling popular'])}</span>`:''}<h3>${x.n}</h3><p>${L(x.d)}</p><p class="price">${RM(x.p)}<small> ${L(['per 50 companies / month','setiap 50 syarikat / bulan'])}</small></p><ul class="ticks">${x.f.map(f=>`<li>${L(f)}</li>`).join('')}</ul><a class="btn${x.rec?'':' ghost'}" href="#start">${L(['Start free','Cuba percuma'])}</a></div>`;
+ $('plansHome').innerHTML=PLANS.map(plan).join('');
+ $('plansFull').innerHTML=PLANS.map(plan).join('')+`<div class="card plan"><h3>${L(['On-premise','Di premis'])}</h3><p>${L(['For firms that must host data on their own servers.','Untuk firma yang perlu menghoskan data di pelayan sendiri.'])}</p><p class="price" style="font-size:34px">${L(['Custom','Ikut keperluan'])}</p><ul class="ticks">${[['All Advance features','Semua ciri Advance'],['Installed on your servers','Dipasang di pelayan anda'],['Setup and maintenance by our team','Persediaan dan penyelenggaraan oleh pasukan kami']].map(f=>`<li>${L(f)}</li>`).join('')}</ul><a class="btn ghost" href="#demo">${L(['Talk to us','Hubungi kami'])}</a></div>`;
+ calc();
+
+ const C=[[['Records','Rekod'],[[['Company records and registers','Rekod syarikat dan daftar'],1,1],[['Change history','Sejarah perubahan'],1,1],[['Spreadsheet import','Import hamparan'],1,1]]],[['Compliance','Pematuhan'],[[['SSM deadline reminders','Peringatan tarikh akhir SSM'],1,1],[['Statutory forms','Borang berkanun'],1,1],[['MBRS and XBRL','MBRS dan XBRL'],0,1]]],[['Documents','Dokumen'],[[['Templates in English and BM','Templat dalam BI dan BM'],1,1],[['E-signature','Tandatangan elektronik'],0,1],[['e-KYC','e-KYC'],0,1]]],[['Clients','Klien'],[[['Client portal','Portal klien'],0,1],[['Online onboarding form','Borang pendaftaran dalam talian'],0,1]]],[['Team and support','Pasukan dan sokongan'],[[['Unlimited staff','Kakitangan tanpa had'],1,1],[['Access roles','Peranan akses'],1,1],[['Priority support and training','Sokongan keutamaan dan latihan'],0,1]]]];
+ const tick=v=>v?`<span style="color:var(--red);font-weight:800" aria-label="${L(['Included','Termasuk'])}">✓</span>`:`<span class="note" aria-label="${L(['Not included','Tidak termasuk'])}">–</span>`;
+ $('cmp').tBodies[0].innerHTML=C.map(([g,r])=>`<tr class="grp"><td colspan="3">${L(g)}</td></tr>`+r.map(([n,a,b])=>`<tr><td>${L(n)}</td><td class="c">${tick(a)}</td><td class="c">${tick(b)}</td></tr>`).join('')).join('');
+ $('credits').innerHTML=[[['e-KYC identity check','Semakan identiti e-KYC'],'5',['One person verified with MyKad or passport and a face match','Seorang disahkan dengan MyKad atau pasport dan padanan wajah']],[['E-signature envelope','Sampul tandatangan elektronik'],'1',['One document sent for signing, any number of signers','Satu dokumen untuk ditandatangani, berapa pun penandatangan']],[['MBRS XBRL preparation','Penyediaan XBRL MBRS'],'30',['One set of financial statements converted','Satu set penyata kewangan ditukar']],[['Extra storage, 10 GB','Storan tambahan, 10 GB'],L(['10 a month','10 sebulan']),['Added space for scanned documents','Ruang tambahan untuk dokumen imbasan']]].map(r=>`<tr>${r.map(c=>`<td>${L(c)}</td>`).join('')}</tr>`).join('');
+
+ const faq=(id,items)=>$(id).innerHTML=items.map(([q,a])=>`<details><summary>${L(q)}</summary><p>${L(a)}</p></details>`).join('');
+ faq('faq',[
+  [['Is my data safe and kept in Malaysia?','Adakah data saya selamat dan disimpan di Malaysia?'],['Your records are hosted in Malaysia, encrypted in transit and at rest, and backed up every day. We handle personal data in line with the Personal Data Protection Act 2010.','Rekod anda dihoskan di Malaysia, disulitkan semasa dihantar dan disimpan, serta disandarkan setiap hari. Kami mengendalikan data peribadi selaras dengan Akta Perlindungan Data Peribadi 2010.']],
+  [['Does it follow the Companies Act 2016?','Adakah ia mengikut Akta Syarikat 2016?'],['Yes. Registers, forms and deadline rules are built around the Companies Act 2016 and current SSM requirements, and we update them when SSM changes its rules.','Ya. Daftar, borang dan peraturan tarikh akhir dibina berdasarkan Akta Syarikat 2016 dan keperluan SSM semasa, dan kami mengemas kininya apabila SSM mengubah peraturan.']],
+  [['Can you move our existing records over?','Bolehkah anda pindahkan rekod sedia ada kami?'],['Yes. Upload your spreadsheets yourself, or our team will migrate your data as part of onboarding.','Ya. Muat naik hamparan anda sendiri, atau pasukan kami akan memindahkan data anda semasa pendaftaran.']],
+  [['Is UnName available in Bahasa Melayu?','Adakah UnName tersedia dalam Bahasa Melayu?'],['Yes. The app, templates, training and support are available in English and Bahasa Melayu.','Ya. Aplikasi, templat, latihan dan sokongan tersedia dalam Bahasa Inggeris dan Bahasa Melayu.']],
+  [['Can we cancel anytime?','Bolehkah kami batal bila-bila masa?'],['Yes. Plans are monthly with no annual lock-in, and you can export your records before you leave.','Ya. Pelan adalah bulanan tanpa kontrak tahunan, dan anda boleh eksport rekod sebelum berhenti.']],
+  [['How is pricing worked out?','Bagaimana harga dikira?'],['By the number of companies you manage, in blocks of 50, in Ringgit. Staff accounts are unlimited and free.','Mengikut bilangan syarikat yang anda urus, dalam blok 50, dalam Ringgit. Akaun kakitangan tanpa had dan percuma.']]
+ ]);
+ faq('faqBill',[
+  [['How can I pay?','Bagaimana saya boleh bayar?'],['By card, FPX online banking or DuitNow. We issue an invoice in Ringgit every month.','Melalui kad, perbankan dalam talian FPX atau DuitNow. Kami mengeluarkan invois dalam Ringgit setiap bulan.']],
+  [['Is SST included?','Adakah SST termasuk?'],['Prices shown exclude Service Tax (SST), which is added to your invoice at the current rate.','Harga yang ditunjukkan tidak termasuk Cukai Perkhidmatan (SST), yang ditambah pada invois anda mengikut kadar semasa.']],
+  [['What if I manage more companies next month?','Bagaimana jika saya urus lebih banyak syarikat bulan depan?'],['Your plan moves up to the next block of 50, charged pro rata. You see the change before it applies.','Pelan anda naik ke blok 50 seterusnya, dikenakan secara pro rata. Anda akan melihat perubahan sebelum ia berkuat kuasa.']],
+  [['Do credits expire?','Adakah kredit luput?'],['No. Credits stay on your account until you use them.','Tidak. Kredit kekal dalam akaun anda sehingga digunakan.']]
+ ]);
+
+ const FG=[
+  ['records',['Records','Rekod'],'db',[[['Company profiles','Profil syarikat'],['Every detail of each Sdn Bhd and Berhad in one place.','Setiap butiran Sdn Bhd dan Berhad di satu tempat.'],0],[['Statutory registers','Daftar berkanun'],['Members, directors, secretaries and charges, always current.','Ahli, pengarah, setiausaha dan gadaian, sentiasa terkini.'],0],[['Change history','Sejarah perubahan'],['See who changed what, and when.','Lihat siapa mengubah apa, dan bila.'],0]]],
+  ['compliance',['Compliance','Pematuhan'],'alert',[[['Deadline engine','Enjin tarikh akhir'],['Annual return and financial statement dates from each company\u2019s own dates.','Tarikh penyata tahunan dan penyata kewangan dari tarikh setiap syarikat.'],0],[['Beneficial ownership','Pemilik benefisial'],['Keep the beneficial ownership register ready for SSM reporting.','Pastikan daftar pemilik benefisial sedia untuk pelaporan SSM.'],0],[['MBRS and XBRL','MBRS dan XBRL'],['Prepare financial statements in XBRL for MBRS.','Sediakan penyata kewangan dalam XBRL untuk MBRS.'],1]]],
+  ['documents',['Documents','Dokumen'],'doc',[[['Templates','Templat'],['Statutory and custom templates in English and BM.','Templat berkanun dan tersuai dalam BI dan BM.'],0],[['E-signature','Tandatangan elektronik'],['Collect signatures online from any device.','Kumpul tandatangan dalam talian dari mana-mana peranti.'],1],[['e-KYC','e-KYC'],['Verify MyKad and passport holders.','Sahkan pemegang MyKad dan pasport.'],1]]],
+  ['clients',['Clients','Klien'],'users',[[['Client portal','Portal klien'],['A branded portal for each client company.','Portal berjenama untuk setiap syarikat klien.'],1],[['Onboarding form','Borang pendaftaran'],['New clients fill in their details online.','Klien baharu mengisi butiran dalam talian.'],1],[['Request tracking','Penjejakan permintaan'],['Clients see the status of every request.','Klien melihat status setiap permintaan.'],1]]],
+  ['billing',['Billing','Bil'],'list',[[['Fee tracking','Penjejakan yuran'],['Record retainer and one-off fees per company.','Rekod yuran tetap dan sekali sahaja bagi setiap syarikat.'],0],[['Invoices with SST','Invois dengan SST'],['Generate invoices in Ringgit with SST shown.','Jana invois dalam Ringgit dengan SST dipaparkan.'],1]]],
+  ['team',['Team and security','Pasukan dan keselamatan'],'lock',[[['Unlimited staff','Kakitangan tanpa had'],['Add your whole team at no extra cost.','Tambah seluruh pasukan tanpa kos tambahan.'],0],[['Access roles','Peranan akses'],['Give each person only the access they need.','Beri setiap orang akses yang diperlukan sahaja.'],0],[['Audit trail','Jejak audit'],['A full log of actions across the firm.','Log penuh tindakan di seluruh firma.'],1]]]
+ ];
+ $('fside').innerHTML=FG.map(([id,t])=>`<a href="#features" data-jump="fg-${id}">${L(t)}</a>`).join('');
+ $('fgroups').innerHTML=FG.map(([id,t,i,items])=>`<div class="fg" id="fg-${id}">${ic(i)}<h2>${L(t)}</h2><div class="fitems">${items.map(([n,dd,p])=>`<div class="card"><h3>${L(n)}</h3><p>${L(dd)}</p><span class="tag">${p?'Advance':L(['Standard and Advance','Standard dan Advance'])}</span></div>`).join('')}</div></div>`).join('');
+
+ $('svc').innerHTML=[
+  ['db',['Onboarding and data migration','Pendaftaran dan pemindahan data'],['For firms moving from spreadsheets or another system. We clean and import your records so you start with everything in place.','Untuk firma yang berpindah dari hamparan atau sistem lain. Kami bersihkan dan import rekod anda supaya semuanya sedia.']],
+  ['users',['Training in English and BM','Latihan dalam BI dan BM'],['Live sessions for your staff, plus recorded guides for new joiners.','Sesi langsung untuk kakitangan, serta panduan rakaman untuk pekerja baharu.']],
+  ['doc',['Lodgement support','Sokongan penyerahan'],['For busy seasons. Our team helps prepare annual return packs and MBRS XBRL files.','Untuk musim sibuk. Pasukan kami membantu menyediakan pakej penyata tahunan dan fail XBRL MBRS.']],
+  ['lock',['Managed or on-premise setup','Persediaan terurus atau di premis'],['For firms with strict hosting rules. We install and maintain UnName on your own servers.','Untuk firma dengan peraturan pengehosan ketat. Kami pasang dan selenggara UnName di pelayan anda.']]
+ ].map(([i,t,p])=>`<div class="card">${ic(i)}<h3>${L(t)}</h3><p style="margin-bottom:22px">${L(p)}</p><a class="btn ghost" href="#demo">${L(['Talk to us','Hubungi kami'])}</a></div>`).join('');
+
+ $('portalList').innerHTML=[['See their company documents and registers, always current','Lihat dokumen dan daftar syarikat, sentiasa terkini'],['Sign resolutions and forms online','Tandatangan resolusi dan borang dalam talian'],['Upload MyKad or passport for e-KYC','Muat naik MyKad atau pasport untuk e-KYC'],['Fill in the onboarding form once, not on paper','Isi borang pendaftaran sekali, bukan di atas kertas'],['Track the status of their requests','Jejak status permintaan mereka']].map(x=>`<li>${L(x)}</li>`).join('');
+ $('portalMock').innerHTML=ln(['Welcome back, Bunga Raya Logistik','Selamat kembali, Bunga Raya Logistik'],['3 tasks','3 tugasan'])+ln(['Sign: Directors\u2019 resolution','Tandatangan: Resolusi pengarah'],['Action needed','Perlu tindakan'],'x')+ln(['Upload: Director MyKad','Muat naik: MyKad pengarah'],['Action needed','Perlu tindakan'],'x')+ln(['Annual return 2026','Penyata tahunan 2026'],['Lodged','Diserah'],'y')+ln(['Register of members','Daftar ahli'],['Download','Muat turun']);
+
+ $('posts').innerHTML=[
+  [['Deadlines','Tarikh akhir'],['Every SSM deadline in a calendar year','Setiap tarikh akhir SSM dalam setahun'],['A month-by-month guide to the dates your firm must track.','Panduan bulan demi bulan untuk tarikh yang perlu dijejak.']],
+  [['Spreadsheets','Hamparan'],['Moving 500 companies off spreadsheets','Memindahkan 500 syarikat dari hamparan'],['A practical plan for migrating records without disruption.','Pelan praktikal untuk memindahkan rekod tanpa gangguan.']],
+  [['Onboarding','Pendaftaran'],['The new-client onboarding checklist','Senarai semak pendaftaran klien baharu'],['What to collect, verify and lodge when a new company joins.','Apa yang perlu dikumpul, disahkan dan diserah bila syarikat baharu menyertai.']],
+  [['Beneficial ownership','Pemilik benefisial'],['Beneficial ownership reporting, explained','Pelaporan pemilik benefisial, diterangkan'],['What SSM expects and how to keep the register ready.','Apa yang SSM harapkan dan cara memastikan daftar sedia.']],
+  [['MBRS','MBRS'],['Preparing XBRL for MBRS without the stress','Menyediakan XBRL untuk MBRS tanpa tekanan'],['A step-by-step look at financial statement lodgements.','Langkah demi langkah penyerahan penyata kewangan.']],
+  [['Practice','Amalan'],['Five ways firms lose time on client requests','Lima cara firma membuang masa dengan permintaan klien'],['And how a client portal wins it back.','Dan bagaimana portal klien menjimatkannya.']]
+ ].map(([t,h,p])=>`<a class="card" href="#resources" style="text-decoration:none;color:inherit"><span class="tag">${L(t)}</span><h3 style="margin-top:16px">${L(h)}</h3><p>${L(p)}</p></a>`).join('');
+
+ $('sec').innerHTML=[
+  ['db',['Where data is hosted','Lokasi data'],['In secure data centres in Malaysia, or on your own servers with the on-premise plan.','Di pusat data selamat di Malaysia, atau di pelayan anda sendiri dengan pelan di premis.']],
+  ['lock',['Encryption','Penyulitan'],['All data is encrypted in transit and at rest.','Semua data disulitkan semasa dihantar dan disimpan.']],
+  ['up',['Backups','Sandaran'],['Automatic daily backups, kept for 30 days and tested regularly.','Sandaran harian automatik, disimpan 30 hari dan diuji secara berkala.']],
+  ['key',['Access roles','Peranan akses'],['Decide exactly what each staff member and client can see and do.','Tentukan apa yang setiap kakitangan dan klien boleh lihat dan lakukan.']],
+  ['list',['Audit trail','Jejak audit'],['Every change to a record is logged with the person and time.','Setiap perubahan direkodkan bersama nama dan masa.']],
+  ['shield',['PDPA 2010','PDPA 2010'],['Personal data is handled in line with the Personal Data Protection Act 2010. Report a concern to security@unname.my.','Data peribadi dikendalikan selaras dengan Akta Perlindungan Data Peribadi 2010. Laporkan kebimbangan ke security@unname.my.']]
+ ].map(([i,t,p])=>`<div class="card">${ic(i)}<h3>${L(t)}</h3><p>${L(p)}</p></div>`).join('');
+
+ $('quotes').innerHTML=[[['Customer quote','Petikan pelanggan'],['A quote from a client firm, with name, firm and photo.','Petikan daripada firma pelanggan, dengan nama, firma dan foto.']],[['Customer quote','Petikan pelanggan'],['A second quote, ideally from an operations manager.','Petikan kedua, sebaiknya daripada pengurus operasi.']],[['Short video story','Video ringkas'],['A one-minute customer video, loaded on click.','Video pelanggan satu minit, dimainkan bila diklik.']]].map(([t,p])=>`<div class="qph"><b>${L(t)}</b>${L(p)}</div>`).join('');
+ $('team').innerHTML=[['Founder','Pengasas'],['Product','Produk'],['Customer success','Kejayaan pelanggan'],['Engineering','Kejuruteraan']].map(x=>`<div class="qph"><b>${L(['Team photo','Foto pasukan'])}</b>${L(x)}</div>`).join('');
+ $('whyDemo').innerHTML=[['See your own deadlines and records set up in UnName','Lihat tarikh akhir dan rekod anda sendiri dalam UnName'],['Get a clear Ringgit price for the companies you manage','Dapatkan harga jelas dalam Ringgit untuk syarikat yang anda urus'],['Ask about data migration, training and on-premise options','Tanya tentang pemindahan data, latihan dan pilihan di premis']].map(x=>`<li>${L(x)}</li>`).join('');
+
+ // selects (keep chosen values)
+ const fill=(id,opts)=>{const s=$(id),v=s.selectedIndex;s.innerHTML=opts.map((o,i)=>`<option value="${i?i:''}">${esc(L(o))}</option>`).join('');if(v>0)s.selectedIndex=v};
+ fill('dRecs',[['Choose one','Pilih satu'],['Under 100','Kurang 100'],['100 to 500','100 hingga 500'],['500 to 1,000','500 hingga 1,000'],['Over 1,000','Lebih 1,000']]);
+ fill('dState',[['Choose a state','Pilih negeri'],'Johor','Kedah','Kelantan','Melaka','Negeri Sembilan','Pahang','Perak','Perlis','Pulau Pinang','Sabah','Sarawak','Selangor','Terengganu',['Kuala Lumpur (FT)','WP Kuala Lumpur'],['Labuan (FT)','WP Labuan'],['Putrajaya (FT)','WP Putrajaya']]);
+ fill('dLang',[['Either is fine','Mana-mana pun boleh'],'English','Bahasa Melayu']);
+ drawSlots();
+ const S=simple[cur()];if(S){$('sTitle').textContent=L(S[0]);$('sLead').textContent=L(S[1])}
+}
+
+/* pricing calc */
+function calc(){const r=+$('recs').value,u=Math.ceil(r/50);$('recsOut').textContent=r.toLocaleString('en-MY');$('cStd').textContent=RM(u*PLANS[0].p);$('cAdv').textContent=RM(u*PLANS[1].p)}
+$('recs').addEventListener('input',calc);
+
+/* demo slots: next 3 weekdays */
+let slot=null;
+const days=[];{const d=new Date();d.setHours(0,0,0,0);while(days.length<3){d.setDate(d.getDate()+1);if(d.getDay()%6)days.push(new Date(d))}}
+const times=[[10,0],[14,30],[16,0]];
+function drawSlots(){
+ $('slots').innerHTML=days.flatMap((d,di)=>times.map((t,ti)=>{const x=new Date(d);x.setHours(t[0],t[1]);const k=di+'-'+ti;const lbl=x.toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'})+'\n'+x.toLocaleTimeString(loc(),{hour:'numeric',minute:'2-digit'});return`<button type="button" data-k="${k}" aria-pressed="${slot===k}" style="white-space:pre-line">${esc(lbl)}</button>`})).join('');
+}
+$('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;slot=b.dataset.k;$('slots').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+
+$('demoForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ if($('hp').value)return;
+ const need=[['dName',['your name','nama anda']],['dFirm',['your firm name','nama firma']],['dEmail',['a work email','e-mel kerja']],['dRecs',['how many companies you manage','bilangan syarikat']]].filter(([i])=>!$(i).value.trim()).map(x=>L(x[1]));
+ if($('dEmail').value&&!/^\S+@\S+\.\S+$/.test($('dEmail').value))need.push(L(['a valid email address','alamat e-mel yang sah']));
+ if($('dPhone').value&&!/^[0-9\s-]{8,12}$/.test($('dPhone').value.trim()))need.push(L(['a valid Malaysian phone number','nombor telefon Malaysia yang sah']));
+ if(!slot)need.push(L(['a time','masa']));
+ if(need.length){$('dErr').textContent=L(['Please add ','Sila isi ('])+need.join(', ')+L(['.',').']);return}
+ $('dErr').textContent='';
+ const b=$('slots').querySelector(`[data-k="${slot}"]`).textContent.replace('\n',', ');
+ const nm=$('dName').value.trim(),em=$('dEmail').value.trim();
+ $('tyMsg').textContent=lang==='ms'?`Jumpa anda pada ${b} (MYT), ${nm}. Pengesahan akan dihantar ke ${em}.`:`We'll see you on ${b} (MYT), ${nm}. A confirmation will go to ${em}.`;
+ e.target.reset();slot=null;drawSlots();
+ location.hash='thanks';
+});
+$('clForm').addEventListener('submit',e=>{e.preventDefault();const ok=/^\S+@\S+\.\S+$/.test($('clEmail').value.trim());$('clMsg').textContent=ok?L(['Thanks. On the live site, the checklist is emailed to you.','Terima kasih. Di laman sebenar, senarai semak akan dihantar ke e-mel anda.']):L(['Please enter a valid work email.','Sila masukkan e-mel kerja yang sah.']);if(ok)e.target.reset()});
+$('copyScript').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('script').textContent);$('copied').textContent=L(['Copied','Disalin'])}catch{$('copied').textContent=L(['Select the text above to copy it','Pilih teks di atas untuk menyalin'])}});
+$('fside').addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(a){e.preventDefault();$(a.dataset.jump).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+
+/* routing */
+const simple={
+ start:[['Start your free trial','Mulakan percubaan percuma'],['Sign-up opens on the product app. On the live site this button goes straight to app.unname.my/signup.','Pendaftaran dibuka di aplikasi produk. Di laman sebenar, butang ini terus ke app.unname.my/signup.']],
+ signin:[['Sign in','Log masuk'],['Sign-in lives on the product app. On the live site this link goes to app.unname.my.','Log masuk berada di aplikasi produk. Di laman sebenar, pautan ini ke app.unname.my.']],
+ 'signup-client':[['Client registration','Pendaftaran klien'],['Your firm sends you an invitation link. On the live site this goes to the client sign-up page.','Firma anda menghantar pautan jemputan. Di laman sebenar, ini ke halaman pendaftaran klien.']],
+ help:[['Help centre','Pusat bantuan'],['User guides and video tutorials, in English and BM, live at help.unname.my.','Panduan pengguna dan tutorial video, dalam BI dan BM, di help.unname.my.']],
+ careers:[['Careers and internships','Kerjaya dan latihan industri'],['Open roles and internship intakes for Malaysian graduates will be listed here.','Jawatan kosong dan pengambilan latihan industri untuk graduan Malaysia akan disenaraikan di sini.']],
+ terms:[['Terms of service','Terma perkhidmatan'],['The dated, versioned terms of service, governed by the laws of Malaysia, go here.','Terma perkhidmatan bertarikh dan berversi, tertakluk kepada undang-undang Malaysia, di sini.']],
+ privacy:[['Privacy notice','Notis privasi'],['The bilingual privacy notice required under the Personal Data Protection Act 2010 goes here.','Notis privasi dwibahasa yang dikehendaki di bawah Akta Perlindungan Data Peribadi 2010 di sini.']],
+ cookies:[['Cookie settings','Tetapan kuki'],['Choose which cookies to allow. Marketing scripts stay off until you accept them.','Pilih kuki yang dibenarkan. Skrip pemasaran kekal dimatikan sehingga anda menerimanya.']]
+};
+const pages=[...document.querySelectorAll('.page')];
+const cur=()=>location.hash.slice(1)||'home';
+function route(){
+ const h=cur();let p=h;
+ if(simple[h]){p='simple';$('sTitle').textContent=L(simple[h][0]);$('sLead').textContent=L(simple[h][1])}
+ if(!pages.some(x=>x.dataset.p===p))p='404';
+ pages.forEach(x=>x.classList.toggle('on',x.dataset.p===p));
+ document.querySelectorAll('nav.main a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h));
+ $('hdr').classList.remove('open');$('menu').setAttribute('aria-expanded','false');
+ window.scrollTo(0,0);
+}
+const setLang=l=>{lang=l;try{localStorage.setItem('unname-lang',l)}catch{}render()};
+$('lEn').addEventListener('click',()=>setLang('en'));
+$('lMs').addEventListener('click',()=>setLang('ms'));
+$('menu').addEventListener('click',()=>{const o=$('hdr').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)});
+addEventListener('hashchange',route);
+render();route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
